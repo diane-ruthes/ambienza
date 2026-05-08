@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ambienza Soluções Ambientais — Diane Ruthes | Consultoria Ambiental</title>
+<meta name="description" content="Ambienza Soluções Ambientais — Consultoria especializada em licenciamento ambiental, PGRS, PAE, gestão de condicionantes, PRAD e CAR. Atendimento em todo o Brasil." />
+<meta name="keywords" content="licenciamento ambiental, PGRS, PAE, PRAD, CAR, consultoria ambiental, rodovia federal, parque eólico, Água Clara MS, Mato Grosso do Sul" />
+<meta name="author" content="Diane Ruthes — Ambienza Soluções Ambientais" />
+<meta property="og:title" content="Ambienza Soluções Ambientais — Inteligência aplicada ao Meio Ambiente" />
+<meta property="og:description" content="Consultoria ambiental especializada em licenciamento de rodovias federais, PRAD em parques eólicos, CAR e gestão de condicionantes." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-deep: #0f3d20;
+    --green-forest: #1a4d2a;
+    --green-medium: #2d6a3e;
+    --green-soft: #4a7c5a;
+    --green-leaf: #8fa825;
+    --gold: #c9b676;
+    --cream: #f5f1e8;
+    --paper: #faf8f3;
+    --ink: #1a2a1f;
+    --muted: #5a6b5e;
+    --line: rgba(15, 61, 32, 0.12);
+    --shadow: 0 20px 60px -20px rgba(15, 61, 32, 0.25);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1,h2,h3,h4{
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  a{color: inherit; text-decoration: none;}
+  img{max-width:100%; display:block;}
+  .container{max-width: 1200px; margin: 0 auto; padding: 0 32px;}
+
+  /* ============ NAV ============ */
+  .nav{
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250, 248, 243, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    transition: all .3s ease;
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 16px 32px; max-width: 1200px; margin: 0 auto;
+  }
+  .nav-brand{display:flex; align-items:center; gap:10px;}
+  .nav-logo{width:36px; height:36px;}
+  .nav-name{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 600; letter-spacing: 0.08em;
+    color: var(--green-deep);
+  }
+  .nav-name small{
+    display:block; font-family: 'Inter', sans-serif;
+    font-size: 9px; letter-spacing: 0.3em; color: var(--green-medium);
+    margin-top: -2px; font-weight: 500;
+  }
+  .nav-links{display:flex; gap:36px; list-style:none; align-items:center;}
+  .nav-links a{
+    font-size: 14px; font-weight: 500; color: var(--ink);
+    transition: color .2s; position: relative;
+  }
+  .nav-links a:hover{color: var(--green-deep);}
+  .nav-cta{
+    background: var(--green-deep); color: var(--cream);
+    padding: 10px 22px; border-radius: 999px;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.02em;
+    transition: all .25s; border: 1px solid var(--green-deep);
+  }
+  .nav-cta:hover{background: var(--green-forest); transform: translateY(-1px);}
+  .nav-toggle{display:none; background:none; border:none; cursor:pointer; color: var(--green-deep);}
+
+  /* ============ HERO ============ */
+  .hero{
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items: center;
+    background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-forest) 60%, var(--green-medium) 100%);
+    color: var(--cream);
+    overflow: hidden;
+    padding: 120px 0 80px;
+  }
+  .hero::before{
+    content:'';
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(circle at 80% 20%, rgba(143, 168, 37, 0.18) 0%, transparent 50%),
+      radial-gradient(circle at 10% 80%, rgba(201, 182, 118, 0.12) 0%, transparent 50%);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:'';
+    position:absolute; right: -10%; top: 50%; transform: translateY(-50%);
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(143, 168, 37, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events:none;
+  }
+  .hero-grid{
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px; align-items: center;
+    position: relative; z-index: 2;
+  }
+  .hero-eyebrow{
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow::before{
+    content:''; width: 40px; height: 1px; background: var(--gold);
+  }
+  .hero h1{
+    font-size: clamp(48px, 6vw, 84px);
+    color: var(--cream);
+    margin-bottom: 28px;
+    font-weight: 500;
+  }
+  .hero h1 em{
+    font-style: italic; color: var(--green-leaf);
+    font-weight: 400;
+  }
+  .hero-tagline{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 2vw, 26px);
+    font-style: italic;
+    color: rgba(245, 241, 232, 0.85);
+    margin-bottom: 40px;
+    max-width: 540px;
+    line-height: 1.5;
+  }
+  .hero-actions{display: flex; gap: 16px; flex-wrap: wrap;}
+  .btn{
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 32px; border-radius: 999px;
+    font-size: 14px; font-weight: 500; letter-spacing: 0.03em;
+    transition: all .25s; cursor:pointer;
+    border: 1px solid transparent;
+  }
+  .btn-primary{
+    background: var(--cream); color: var(--green-deep);
+  }
+  .btn-primary:hover{background: #fff; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.2);}
+  .btn-ghost{
+    background: transparent; color: var(--cream);
+    border-color: rgba(245, 241, 232, 0.4);
+  }
+  .btn-ghost:hover{border-color: var(--cream); background: rgba(245, 241, 232, 0.05);}
+
+  .hero-visual{
+    position: relative;
+    aspect-ratio: 1;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .hero-emblem{
+    width: 100%; max-width: 480px;
+    filter: drop-shadow(0 30px 60px rgba(0,0,0,0.4));
+  }
+  .hero-stats{
+    position: absolute; bottom: 40px; left: 0;
+    display: flex; gap: 48px;
+    z-index: 2;
+  }
+  .stat-block{
+    border-left: 2px solid var(--gold);
+    padding-left: 16px;
+  }
+  .stat-block strong{
+    display:block; font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 600; color: var(--cream);
+    line-height: 1;
+  }
+  .stat-block span{
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(245, 241, 232, 0.7); margin-top: 6px; display:block;
+  }
+
+  /* ============ SECTION GENERIC ============ */
+  section{padding: 120px 0; position: relative;}
+  .section-header{
+    max-width: 720px; margin-bottom: 80px;
+  }
+  .section-eyebrow{
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--green-medium);
+    margin-bottom: 20px;
+  }
+  .section-eyebrow::before{
+    content:''; width: 30px; height: 1px; background: var(--green-medium);
+  }
+  .section-header h2{
+    font-size: clamp(36px, 4.5vw, 56px);
+    color: var(--green-deep);
+    margin-bottom: 20px;
+  }
+  .section-header h2 em{
+    font-style: italic; color: var(--green-medium);
+  }
+  .section-lead{
+    font-size: 18px; color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ============ SOBRE ============ */
+  .sobre{background: var(--paper);}
+  .sobre-grid{
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 80px; align-items: center;
+  }
+  .sobre-card{
+    position: relative;
+    padding: 8px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, var(--green-deep), var(--green-forest));
+    box-shadow: var(--shadow);
+  }
+  .sobre-card img{border-radius: 2px;}
+  .sobre-card::after{
+    content: ''; position: absolute;
+    top: 30px; left: -30px; width: 80px; height: 80px;
+    border: 2px solid var(--gold); border-radius: 50%;
+    background: transparent; z-index: -1;
+  }
+  .sobre-card::before{
+    content: ''; position: absolute;
+    bottom: -30px; right: -30px;
+    width: 140px; height: 140px;
+    background: var(--green-leaf); opacity: 0.15;
+    border-radius: 50%; z-index: -1;
+  }
+  .sobre-text h3{
+    font-size: 32px; color: var(--green-deep);
+    margin-bottom: 8px;
+  }
+  .sobre-role{
+    font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--green-medium); margin-bottom: 28px; font-weight: 500;
+  }
+  .sobre-text p{margin-bottom: 18px; color: var(--ink); font-size: 16px;}
+  .sobre-text p strong{color: var(--green-deep);}
+
+  /* ============ SERVIÇOS ============ */
+  .servicos{
+    background: linear-gradient(180deg, var(--paper) 0%, #ede8d9 100%);
+    position: relative; overflow: hidden;
+  }
+  .servicos::before{
+    content:''; position:absolute; top:-100px; right:-100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(143,168,37,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .servicos-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    position: relative; z-index: 2;
+  }
+  .servico{
+    background: #fff;
+    padding: 36px 32px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    transition: all .3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .servico::before{
+    content:''; position:absolute;
+    top: 0; left: 0; width: 4px; height: 0;
+    background: linear-gradient(180deg, var(--green-leaf), var(--green-medium));
+    transition: height .4s ease;
+  }
+  .servico:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 30px 60px -20px rgba(15,61,32,0.2);
+    border-color: transparent;
+  }
+  .servico:hover::before{height: 100%;}
+  .servico-icon{
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--green-forest), var(--green-medium));
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px;
+    color: var(--cream);
+  }
+  .servico h3{
+    font-size: 22px; color: var(--green-deep);
+    margin-bottom: 12px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+  }
+  .servico p{color: var(--muted); font-size: 14.5px; line-height: 1.6;}
+  .servico-tag{
+    display:inline-block;
+    margin-top: 16px; padding: 4px 12px;
+    background: rgba(143,168,37,0.12);
+    color: var(--green-medium);
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    border-radius: 999px; font-weight: 500;
+  }
+
+  /* ============ EXPERIÊNCIA ============ */
+  .experiencia{background: var(--green-deep); color: var(--cream); position: relative; overflow:hidden;}
+  .experiencia::before{
+    content:''; position:absolute; inset:0;
+    background-image:
+      radial-gradient(circle at 90% 10%, rgba(143, 168, 37, 0.15) 0%, transparent 40%),
+      radial-gradient(circle at 5% 90%, rgba(201, 182, 118, 0.08) 0%, transparent 40%);
+  }
+  .experiencia .section-header h2{color: var(--cream);}
+  .experiencia .section-header h2 em{color: var(--green-leaf);}
+  .experiencia .section-eyebrow{color: var(--gold);}
+  .experiencia .section-eyebrow::before{background: var(--gold);}
+  .experiencia .section-lead{color: rgba(245,241,232,0.75);}
+
+  .destaques-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    position: relative; z-index: 2;
+  }
+  .destaque{
+    background: rgba(245,241,232,0.04);
+    border: 1px solid rgba(245,241,232,0.1);
+    padding: 40px 32px;
+    border-radius: 4px;
+    backdrop-filter: blur(10px);
+    transition: all .3s;
+    position: relative;
+  }
+  .destaque:hover{
+    background: rgba(245,241,232,0.07);
+    border-color: var(--gold);
+    transform: translateY(-4px);
+  }
+  .destaque-num{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px; letter-spacing: 0.3em;
+    color: var(--gold); margin-bottom: 24px;
+  }
+  .destaque h3{
+    font-size: 26px; color: var(--cream);
+    margin-bottom: 16px;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .destaque h3 em{color: var(--green-leaf); font-style: italic;}
+  .destaque p{color: rgba(245,241,232,0.75); font-size: 15px; line-height: 1.7;}
+  .destaque-keys{
+    margin-top: 24px;
+    display:flex; flex-wrap: wrap; gap: 8px;
+  }
+  .destaque-keys span{
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 12px; border: 1px solid rgba(201, 182, 118, 0.3);
+    border-radius: 999px; color: var(--gold);
+  }
+
+  /* ============ COBERTURA ============ */
+  .cobertura{
+    background: var(--paper);
+    text-align: center;
+  }
+  .cobertura-inner{
+    max-width: 900px; margin: 0 auto;
+  }
+  .cobertura h2{
+    font-size: clamp(36px, 4.5vw, 56px);
+    color: var(--green-deep);
+    margin-bottom: 24px;
+  }
+  .cobertura h2 em{color: var(--green-medium); font-style: italic;}
+  .cobertura-lead{
+    font-size: 19px; color: var(--muted); margin-bottom: 60px;
+    line-height: 1.7;
+  }
+  .mapa-brasil{
+    max-width: 380px; margin: 0 auto 40px;
+  }
+  .sede-info{
+    display: inline-flex; align-items: center; gap: 16px;
+    padding: 20px 36px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    box-shadow: 0 10px 30px -10px rgba(15,61,32,0.15);
+  }
+  .sede-info svg{flex-shrink:0; color: var(--green-medium);}
+  .sede-info-text{text-align: left;}
+  .sede-info-text strong{
+    display:block; color: var(--green-deep);
+    font-weight: 600; font-size: 15px;
+  }
+  .sede-info-text span{
+    font-size: 13px; color: var(--muted);
+  }
+
+  /* ============ CONTATO ============ */
+  .contato{
+    background: linear-gradient(135deg, var(--green-deep), var(--green-forest));
+    color: var(--cream);
+    position: relative; overflow: hidden;
+  }
+  .contato::before{
+    content:''; position:absolute; inset:0;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(143, 168, 37, 0.15) 0%, transparent 50%);
+  }
+  .contato-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+    position: relative; z-index: 2;
+  }
+  .contato h2{
+    font-size: clamp(40px, 5vw, 64px);
+    color: var(--cream);
+    margin-bottom: 24px;
+  }
+  .contato h2 em{color: var(--green-leaf); font-style: italic;}
+  .contato-lead{
+    font-size: 18px; color: rgba(245,241,232,0.8);
+    margin-bottom: 40px; line-height: 1.7;
+  }
+  .contato-list{list-style: none;}
+  .contato-item{
+    display:flex; align-items:center; gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(245,241,232,0.12);
+    transition: all .25s;
+  }
+  .contato-item:hover{padding-left: 8px;}
+  .contato-item:last-child{border-bottom: none;}
+  .contato-icon{
+    width: 48px; height: 48px; flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(245,241,232,0.08);
+    border: 1px solid rgba(201, 182, 118, 0.25);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+  }
+  .contato-text small{
+    display:block; font-size: 11px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .contato-text a, .contato-text span{
+    font-size: 17px; color: var(--cream);
+    font-weight: 500;
+  }
+  .contato-text a:hover{color: var(--green-leaf);}
+
+  /* ============ FOOTER ============ */
+  .footer{
+    background: #0a2715;
+    color: rgba(245,241,232,0.5);
+    padding: 40px 0;
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+  }
+  .footer strong{color: var(--cream); font-weight: 500;}
+
+  /* ============ ANIMATIONS ============ */
+  .reveal{opacity: 0; transform: translateY(30px); transition: all .8s cubic-bezier(0.22, 1, 0.36, 1);}
+  .reveal.visible{opacity: 1; transform: translateY(0);}
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px){
+    .nav-links{display:none;}
+    .nav-toggle{display:block;}
+    .hero{padding: 100px 0 60px;}
+    .hero-grid{grid-template-columns: 1fr; gap: 40px; text-align: center;}
+    .hero-eyebrow{justify-content: center;}
+    .hero-tagline{margin-left: auto; margin-right: auto;}
+    .hero-actions{justify-content: center;}
+    .hero-visual{order: -1; max-width: 320px; margin: 0 auto;}
+    .hero-stats{position: static; justify-content: center; margin-top: 32px;}
+    .sobre-grid, .contato-grid{grid-template-columns: 1fr; gap: 50px;}
+    .sobre-card{max-width: 420px; margin: 0 auto;}
+    section{padding: 80px 0;}
+    .section-header{margin-bottom: 50px;}
+    .container{padding: 0 24px;}
+    .nav-inner{padding: 14px 24px;}
+  }
+  @media (max-width: 600px){
+    .hero-stats{flex-direction: column; gap: 20px; align-items: center;}
+    .hero-actions{flex-direction: column; width: 100%;}
+    .hero-actions .btn{width: 100%; justify-content: center;}
+    .servico{padding: 28px 24px;}
+    .destaque{padding: 32px 24px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#topo" class="nav-brand">
+      <svg class="nav-logo" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="30" cy="30" r="28" fill="none" stroke="#0f3d20" stroke-width="2"/>
+        <path d="M22 42 L30 18 L38 42 M25 35 L35 35" stroke="#0f3d20" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M30 18 Q34 14 38 16 Q40 20 36 22 Q32 22 30 18 Z" fill="#8fa825"/>
+        <path d="M30 18 Q26 14 22 16 Q20 20 24 22 Q28 22 30 18 Z" fill="#2d6a3e"/>
+      </svg>
+      <div class="nav-name">
+        AMBIENZA
+        <small>SOLUÇÕES AMBIENTAIS</small>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#experiencia">Experiência</a></li>
+      <li><a href="#cobertura">Cobertura</a></li>
+      <li><a href="#contato" class="nav-cta">Fale comigo</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="topo">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">Consultoria Ambiental Especializada</div>
+        <h1>Inteligência aplicada<br/>ao <em>Meio Ambiente.</em></h1>
+        <p class="hero-tagline">Soluções técnicas em licenciamento, gestão de condicionantes, recuperação de áreas e regularização ambiental — para quem entende que conformidade é estratégia.</p>
+        <div class="hero-actions">
+          <a href="#contato" class="btn btn-primary">
+            Solicitar uma proposta
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#servicos" class="btn btn-ghost">Conheça os serviços</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-block"><strong>+10</strong><span>Anos de campo</span></div>
+          <div class="stat-block"><strong>BR</strong><span>Atendimento nacional</span></div>
+          <div class="stat-block"><strong>MS</strong><span>Sede em Água Clara</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <svg class="hero-emblem" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#c9b676" stop-opacity="0.6"/>
+              <stop offset="100%" stop-color="#8fa825" stop-opacity="0.3"/>
+            </linearGradient>
+            <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#8fa825"/>
+              <stop offset="100%" stop-color="#2d6a3e"/>
+            </linearGradient>
+          </defs>
+          <circle cx="200" cy="200" r="180" fill="none" stroke="url(#ringGrad)" stroke-width="1"/>
+          <circle cx="200" cy="200" r="155" fill="none" stroke="rgba(245,241,232,0.15)" stroke-width="1" stroke-dasharray="2 6"/>
+          <circle cx="200" cy="200" r="130" fill="rgba(245,241,232,0.04)" stroke="rgba(201,182,118,0.3)" stroke-width="1"/>
+          <!-- Letter A -->
+          <path d="M150 290 L200 130 L250 290 M168 240 L232 240"
+                stroke="#f5f1e8" stroke-width="6" fill="none"
+                stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Leaves on top of A -->
+          <path d="M200 130 Q220 105 245 110 Q255 130 240 145 Q220 145 200 130 Z" fill="url(#leafGrad)"/>
+          <path d="M200 130 Q180 105 155 110 Q145 130 160 145 Q180 145 200 130 Z" fill="#1a4d2a"/>
+          <path d="M200 130 L200 145" stroke="#0f3d20" stroke-width="1.5"/>
+          <!-- Decorative -->
+          <text x="200" y="335" text-anchor="middle" fill="#c9b676" font-family="Inter" font-size="9" letter-spacing="6">EST. 2024 · ÁGUA CLARA · MS</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ SOBRE ============ -->
+<section class="sobre" id="sobre">
+  <div class="container">
+    <div class="sobre-grid">
+      <div class="sobre-card reveal">
+        <img src="assets/cartao-frente.png" alt="Diane Ruthes — Ambienza Soluções Ambientais" />
+      </div>
+      <div class="sobre-text reveal">
+        <div class="section-eyebrow">Sobre a Ambienza</div>
+        <h3>Diane Ruthes</h3>
+        <p class="sobre-role">Especialista em Soluções Ambientais</p>
+        <p>A <strong>Ambienza Soluções Ambientais</strong> nasceu da convicção de que conformidade ambiental é, antes de tudo, uma forma de inteligência — a que reconcilia desenvolvimento e responsabilidade, projeto e território, prazo e legislação.</p>
+        <p>Atuo na ponta entre empreendedores e órgãos ambientais, traduzindo exigências regulatórias em estratégias executáveis. Cada licenciamento, cada PRAD, cada CAR é tratado como um projeto técnico único — fundamentado em evidência de campo, rigor documental e diálogo institucional.</p>
+        <p>Sediada em <strong>Água Clara, Mato Grosso do Sul</strong>, a Ambienza atende empreendimentos em <strong>todo o território brasileiro</strong>, com foco especial em obras de infraestrutura, energia renovável e propriedades rurais.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVIÇOS ============ -->
+<section class="servicos" id="servicos">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Portfólio Técnico</div>
+      <h2>Serviços que entregam <em>conformidade real.</em></h2>
+      <p class="section-lead">Cada serviço é concebido para resolver um ponto crítico do ciclo ambiental — da viabilidade do empreendimento à execução das condicionantes, passando pela regularização fundiária e pela recuperação ambiental.</p>
+    </div>
+
+    <div class="servicos-grid">
+
+      <div class="servico reveal">
+        <div class="servico-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+        </div>
+        <h3>Licenciamento Ambiental</h3>
+        <p>Condução de processos junto a órgãos federais, estaduais e municipais — LP, LI, LO e licenciamentos por adesão e compromisso. Especialidade em obras lineares e empreendimentos de grande porte.</p>
+        <span class="servico-tag">Rodovias federais</span>
+      </div>
+
+      <div class="servico reveal">
+        <div class="servico-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="6" cy="6" r="1.5" fill="currentColor"/><circle cx="6" cy="12" r="1.5" fill="currentColor"/><circle cx="6" cy="18" r="1.5" fill="currentColor"/></svg>
+        </div>
+        <h3>PGRS — Plano de Gerenciamento de Resíduos Sólidos</h3>
+        <p>Elaboração técnica e operacional de PGRS para indústrias, obras e empreendimentos, com inventário, matriz de responsabilidades, fluxos de destinação e indicadores de monitoramento.</p>
+        <span class="servico-tag">PNRS / Lei 12.305</span>
+      </div>
+
+      <div class="servico reveal">
+        <div class="servico-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <h3>PAE — Plano de Ação de Emergência</h3>
+        <p>Estruturação de PAEs em conformidade com normas técnicas e exigências regulatórias, com cenários de risco, fluxogramas de resposta, treinamento de brigadas e simulados.</p>
+        <span class="servico-tag">Resposta a riscos</span>
+      </div>
+
+      <div class="servico reveal">
+        <div class="servico-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="20 6 9 17 4 12"/><circle cx="20" cy="6" r="1" fill="currentColor"/></svg>
+        </div>
+        <h3>Gestão de Condicionantes</h3>
+        <p>Monitoramento sistemático do cumprimento de condicionantes ambientais, articulação com órgãos licenciadores, evidências documentais, relatórios periódicos e renovação de licenças.</p>
+        <span class="servico-tag">Compliance ambiental</span>
+      </div>
+
+      <div class="servico reveal">
+        <div class="servico-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2L4 7v10l8 5 8-5V7l-8-5z"/><polyline points="4 7 12 12 20 7"/><line x1="12" y1="12" x2="12" y2="22"/></svg>
+        </div>
+        <h3>Programas Ambientais</h3>
+        <p>Execução de programas de educação ambiental, controle ambiental de obra, monitoramento da fauna e flora, comunicação social e demais programas exigidos no PBA.</p>
+        <span class="servico-tag">PBA / RIMA</span>
+      </div>
+
+      <div class="servico reveal">
+        <div class="servico-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.6-8 11.6z"/><path d="M9 11c1.5-2 4.5-2 6 0" stroke-linecap="round"/></svg>
+        </div>
+        <h3>PRAD — Plano de Recuperação de Áreas Degradadas</h3>
+        <p>Diagnóstico, projeto e execução de PRAD com foco em parques eólicos, faixas de servidão e áreas impactadas por obras lineares — incluindo monitoramento pós-implantação.</p>
+        <span class="servico-tag">Parques eólicos</span>
+      </div>
+
+      <div class="servico reveal">
+        <div class="servico-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <h3>Cadastro Ambiental Rural — CAR</h3>
+        <p>Cadastramento, retificação e regularização do CAR para proprietários e posseiros rurais, com mapeamento georreferenciado de APP, Reserva Legal e uso consolidado.</p>
+        <span class="servico-tag">SICAR / IMASUL</span>
+      </div>
+
+      <div class="servico reveal">
+        <div class="servico-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v6M12 22v-6M4.93 4.93l4.24 4.24M14.83 14.83l4.24 4.24M2 12h6M22 12h-6M4.93 19.07l4.24-4.24M14.83 9.17l4.24-4.24"/></svg>
+        </div>
+        <h3>Autorização e Supressão de Vegetação</h3>
+        <p>Inventário florestal, ASV, plano de utilização e averbação — incluindo articulação com IBAMA, ICMBio e órgãos estaduais para empreendimentos sob regime federal.</p>
+        <span class="servico-tag">ASV / Inventário</span>
+      </div>
+
+      <div class="servico reveal">
+        <div class="servico-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2c-3 4-6 7-6 11a6 6 0 0 0 12 0c0-4-3-7-6-11z"/></svg>
+        </div>
+        <h3>Outorgas de Captação e Poços</h3>
+        <p>Solicitação e renovação de outorgas de uso de recursos hídricos — superficial e subterrânea — junto à ANA e órgãos gestores estaduais, incluindo estudos hidrogeológicos.</p>
+        <span class="servico-tag">Recursos hídricos</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIÊNCIA ============ -->
+<section class="experiencia" id="experiencia">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Casos de Atuação</div>
+      <h2>Onde a Ambienza <em>já fez diferença.</em></h2>
+      <p class="section-lead">Frentes de trabalho que consolidaram a expertise da consultoria — projetos de alta complexidade técnica, com interlocução intensiva entre empreendedores, órgãos ambientais e equipes de campo.</p>
+    </div>
+
+    <div class="destaques-grid">
+
+      <article class="destaque reveal">
+        <div class="destaque-num">— 01</div>
+        <h3>Licenciamento de <em>Rodovia Federal</em></h3>
+        <p>Atuação em todas as fases do licenciamento ambiental de obra rodoviária federal: do diagnóstico ambiental e obtenção das licenças à supervisão ambiental de obra e gestão integrada de condicionantes junto ao IBAMA.</p>
+        <div class="destaque-keys">
+          <span>LP / LI / LO</span><span>IBAMA</span><span>Obra linear</span>
+        </div>
+      </article>
+
+      <article class="destaque reveal">
+        <div class="destaque-num">— 02</div>
+        <h3>PRAD em <em>Parques Eólicos</em></h3>
+        <p>Execução de Planos de Recuperação de Áreas Degradadas em complexos eólicos, abrangendo desde a recomposição de áreas de empréstimo, acessos e plataformas até o monitoramento da regeneração vegetal nos ciclos seguintes.</p>
+        <div class="destaque-keys">
+          <span>Energia renovável</span><span>Recomposição vegetal</span><span>Monitoramento</span>
+        </div>
+      </article>
+
+      <article class="destaque reveal">
+        <div class="destaque-num">— 03</div>
+        <h3>PGRS, PAE & <em>Programas Ambientais</em></h3>
+        <p>Elaboração e implementação de PGRS, PAE e demais programas do PBA para empreendimentos de infraestrutura — com construção de indicadores, evidências auditáveis e relatórios técnicos exigidos pelos órgãos licenciadores.</p>
+        <div class="destaque-keys">
+          <span>PBA</span><span>Indicadores</span><span>Auditoria</span>
+        </div>
+      </article>
+
+      <article class="destaque reveal">
+        <div class="destaque-num">— 04</div>
+        <h3>CAR para <em>Proprietários Rurais</em></h3>
+        <p>Cadastramento e regularização de propriedades rurais no SICAR, com mapeamento georreferenciado preciso, identificação de passivos e proposição de PRAs quando aplicável — atendendo grandes, médios e pequenos produtores.</p>
+        <div class="destaque-keys">
+          <span>SICAR</span><span>Reserva Legal</span><span>APP</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ COBERTURA ============ -->
+<section class="cobertura" id="cobertura">
+  <div class="container">
+    <div class="cobertura-inner">
+      <div class="section-eyebrow reveal" style="justify-content:center; display:inline-flex;">Cobertura Geográfica</div>
+      <h2 class="reveal">De Água Clara <em>para todo o Brasil.</em></h2>
+      <p class="cobertura-lead reveal">A sede da Ambienza fica em Água Clara, Mato Grosso do Sul — região estratégica de infraestrutura, agronegócio e energia renovável. O atendimento, contudo, alcança qualquer ponto do território nacional, com mobilização de equipe e logística adequadas a cada projeto.</p>
+
+      <div class="mapa-brasil reveal">
+        <svg viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;">
+          <defs>
+            <radialGradient id="brGrad" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" stop-color="#8fa825" stop-opacity="0.25"/>
+              <stop offset="100%" stop-color="#8fa825" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- Stylized Brazil silhouette -->
+          <path d="M180 50 C 215 48, 250 60, 270 80 C 290 100, 295 130, 285 150
+                   C 295 170, 305 190, 295 215 C 285 240, 270 250, 250 260
+                   C 240 280, 220 295, 200 305 C 180 315, 155 320, 130 310
+                   C 105 300, 90 280, 80 255 C 70 230, 75 200, 85 180
+                   C 75 160, 75 135, 85 115 C 100 90, 130 65, 160 55
+                   C 170 52, 175 51, 180 50 Z"
+                fill="url(#brGrad)"
+                stroke="#2d6a3e"
+                stroke-width="1.5"
+                stroke-linejoin="round"/>
+          <!-- HQ pin: Água Clara, MS (approx in center-west) -->
+          <g transform="translate(155, 195)">
+            <circle r="22" fill="#8fa825" opacity="0.2">
+              <animate attributeName="r" values="14;28;14" dur="2.5s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.4;0;0.4" dur="2.5s" repeatCount="indefinite"/>
+            </circle>
+            <circle r="9" fill="#0f3d20"/>
+            <circle r="4" fill="#c9b676"/>
+          </g>
+          <text x="190" y="200" fill="#0f3d20" font-family="Inter" font-size="11" font-weight="600">Água Clara</text>
+          <text x="190" y="213" fill="#5a6b5e" font-family="Inter" font-size="9" letter-spacing="2">SEDE · MS</text>
+          <!-- service dots scattered -->
+          <circle cx="220" cy="120" r="3" fill="#2d6a3e" opacity="0.6"/>
+          <circle cx="250" cy="170" r="3" fill="#2d6a3e" opacity="0.6"/>
+          <circle cx="200" cy="270" r="3" fill="#2d6a3e" opacity="0.6"/>
+          <circle cx="120" cy="240" r="3" fill="#2d6a3e" opacity="0.6"/>
+          <circle cx="115" cy="160" r="3" fill="#2d6a3e" opacity="0.6"/>
+          <circle cx="265" cy="220" r="3" fill="#2d6a3e" opacity="0.6"/>
+        </svg>
+      </div>
+
+      <div class="sede-info reveal">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div class="sede-info-text">
+          <strong>Água Clara — Mato Grosso do Sul</strong>
+          <span>Atendimento técnico em todo o território nacional</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTATO ============ -->
+<section class="contato" id="contato">
+  <div class="container">
+    <div class="contato-grid">
+      <div class="reveal">
+        <div class="section-eyebrow" style="color:var(--gold);">
+          Vamos conversar
+        </div>
+        <h2>Pronto para destravar o seu <em>licenciamento?</em></h2>
+        <p class="contato-lead">Conte-me sobre o seu empreendimento — obra, propriedade rural, parque, indústria — e receba um diagnóstico inicial gratuito com o caminho técnico mais eficiente para a sua regularização.</p>
+        <a href="https://wa.me/5547991826787?text=Olá%20Diane!%20Vim%20pelo%20site%20da%20Ambienza%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" class="btn btn-primary">
+          Conversar pelo WhatsApp
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+      <ul class="contato-list reveal">
+        <li class="contato-item">
+          <div class="contato-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </div>
+          <div class="contato-text">
+            <small>WhatsApp</small>
+            <a href="https://wa.me/5547991826787" target="_blank" rel="noopener">+55 (47) 99182-6787</a>
+          </div>
+        </li>
+        <li class="contato-item">
+          <div class="contato-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="contato-text">
+            <small>E-mail</small>
+            <a href="mailto:dianeruthes.florestal@gmail.com">dianeruthes.florestal@gmail.com</a>
+          </div>
+        </li>
+        <li class="contato-item">
+          <div class="contato-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="contato-text">
+            <small>Sede</small>
+            <span>Água Clara — MS</span>
+          </div>
+        </li>
+        <li class="contato-item">
+          <div class="contato-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <div class="contato-text">
+            <small>Cobertura</small>
+            <span>Atendimento em todo o Brasil</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <p>© <span id="ano"></span> <strong>AMBIENZA Soluções Ambientais</strong> · Diane Ruthes — Todos os direitos reservados.</p>
+    <p style="margin-top:8px; font-size:11px; letter-spacing:0.15em; text-transform:uppercase;">Inteligência aplicada ao Meio Ambiente</p>
+  </div>
+</footer>
+
+<script>
+  // Year
+  document.getElementById('ano').textContent = new Date().getFullYear();
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.1, rootMargin: '0px 0px -50px 0px'});
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Mobile nav (simple)
+  const toggle = document.querySelector('.nav-toggle');
+  const links = document.querySelector('.nav-links');
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      const isOpen = links.style.display === 'flex';
+      links.style.display = isOpen ? '' : 'flex';
+      links.style.flexDirection = 'column';
+      links.style.position = 'absolute';
+      links.style.top = '64px';
+      links.style.right = '24px';
+      links.style.background = '#faf8f3';
+      links.style.padding = '20px 24px';
+      links.style.borderRadius = '8px';
+      links.style.boxShadow = '0 20px 40px -10px rgba(15,61,32,0.2)';
+      links.style.gap = '16px';
+      if (isOpen) { links.removeAttribute('style'); }
+    });
+  }
+
+  // Subtle nav background on scroll
+  const nav = document.querySelector('.nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 30) {
+      nav.style.boxShadow = '0 4px 20px -10px rgba(15,61,32,0.15)';
+    } else {
+      nav.style.boxShadow = '';
+    }
+  });
+</script>
+</body>
+</html>
